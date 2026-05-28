@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows 11 Simulator</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; user-select: none; }
+        body { background: #1e3a5f; overflow: hidden; height: 100vh; position: relative; }
+        
+        /* Desktop area */
+        .desktop { display: flex; flex-direction: column; gap: 20px; padding: 20px; }
+        .icon { width: 80px; text-align: center; cursor: pointer; padding: 10px; border-radius: 5px; color: white; }
+        .icon:hover { background: rgba(255,255,255,0.2); }
+        .icon-img { font-size: 36px; display: block; margin-bottom: 5px; }
+        .icon-txt { font-size: 12px; }
+
+        /* Centered Taskbar */
+        .taskbar { position: absolute; bottom: 0; left: 0; width: 100%; height: 50px; background: rgba(240,240,240,0.9); display: flex; justify-content: center; align-items: center; z-index: 100; }
+        .tb-btn { font-size: 28px; padding: 5px 15px; cursor: pointer; border-radius: 4px; }
+        .tb-btn:hover { background: rgba(0,0,0,0.1); }
+
+        /* Basic Application Window */
+        .window { position: absolute; top: 20%; left: 25%; width: 400px; height: 250px; background: white; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); display: none; flex-direction: column; overflow: hidden; z-index: 50; }
+        .window-header { background: #f0f0f0; padding: 10px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddd; }
+        .close-btn { background: #ff5f56; border: none; width: 20px; height: 20px; border-radius: 50%; cursor: pointer; color: transparent; }
+        .close-btn:hover { color: #500; text-align: center; line-height: 18px; font-weight: bold; }
+        .window-body { padding: 20px; font-size: 14px; color: #333; }
+    </style>
+</head>
+<body>
+
+    <!-- Simple Desktop Grid -->
+    <div class="desktop">
+        <div class="icon" onclick="openWin('This PC', 'Welcome to Local Disk C:. Storage simulation running smoothly.')">
+            <span class="icon-img">💻</span>
+            <span class="icon-txt">This PC</span>
+        </div>
+        <div class="icon" onclick="openWin('Recycle Bin', 'Trash is empty.')">
+            <span class="icon-img">🗑️</span>
+            <span class="icon-txt">Recycle Bin</span>
+        </div>
+    </div>
+
+    <!-- Universal Simulation Popup Window -->
+    <div class="window" id="winFrame">
+        <div class="window-header">
+            <strong id="winTitle">Application</strong>
+            <button class="close-btn" onclick="closeWin()">×</button>
+        </div>
+        <div class="window-body" id="winBody">
+            Content loaded successfully.
+        </div>
+    </div>
+
+    <!-- Centered Taskbar -->
+    <div class="taskbar">
+        <div class="tb-btn" onclick="openWin('Start Menu', 'Windows 11 Start Menu simulation launched.')">🪟</div>
+        <div class="tb-btn" onclick="openWin('Internet Explorer', 'Simulating web access inside the sandbox.')">🌐</div>
+    </div>
+
+    <!-- Core Automation Scripts -->
+    <script>
+        function openWin(title, text) {
+            document.getElementById('winTitle').innerText = title;
+            document.getElementById('winBody').innerText = text;
+            document.getElementById('winFrame').style.display = 'flex';
+        }
+        function closeWin() {
+            document.getElementById('winFrame').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
